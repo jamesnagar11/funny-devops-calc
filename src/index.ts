@@ -7,7 +7,7 @@ const app = express();
 app.use(express.json());
 
 app.get('/', (req, res) => {
-    res.send('Home Calculator');
+    res.send('Home Calculator 1');
 })
 
 app.get('/add', async(req, res) => {

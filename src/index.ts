@@ -7,7 +7,7 @@ const app = express();
 app.use(express.json());
 
 app.get('/', (req, res) => {
-    res.send('Home Calculator 1');
+    res.send('Home Calculator');
 })
 
 app.get('/add', async(req, res) => {
@@ -17,6 +17,16 @@ app.get('/add', async(req, res) => {
     }
 
     res.json({result: sum});
+})
+
+app.get('/add/:a/:b', async(req, res) => {
+    const { a, b } = req.params;
+    if(!a || !b) {
+        res.send("You are not from this world");
+    }
+    else {
+        res.json({result: Number(a) + Number(b)});
+    }
 })
 
 app.get('/fact/:num', async(req, res) => {

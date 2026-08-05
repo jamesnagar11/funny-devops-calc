@@ -11,8 +11,7 @@ jobs:
             - run: |
                 echo "${{secrets.SSH_PRIVATE_KEY}}" &> ~/ssh_key
                 mkdir -p /home/runner/.ssh
-                ls /home/runner/.ssh
                 touch /home/runner/.ssh/known_hosts
                 echo "${{secrets.KNOWN_HOSTS}}" &> /home/runner/.ssh/known_hosts
                 chmod 700 /home/runner/ssh_key
-                ssh -i ~/ssh_key ubuntu@16.171.150.205 -t "cd funny-devops-calc/ && git pull origin main && export PATH=/home/ubuntu/.nvm/versions/node/v24.13.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin && npm i -g typescript && npm i && npm run build && npm i -g pm2 && pm2 start npm --name "calc" -- run start"
+                ssh -i ~/ssh_key ubuntu@16.171.150.205 -t "cd funny-devops-calc/ && git pull origin main && export PATH=/home/ubuntu/.nvm/versions/node/v24.13.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin && npm install && npm run build && pm2 restart calc"

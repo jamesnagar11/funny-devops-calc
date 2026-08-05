@@ -109,7 +109,7 @@ const multiply = (
         const valB = rowB[j];
 
         if (typeof valA === 'number' && typeof valB === 'number') {
-          sum = (sum + (valA * valB)) % MOD;
+          sum = (sum + (valA * valB)%MOD) % MOD;
         }
       }
       

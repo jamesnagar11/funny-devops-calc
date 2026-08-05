@@ -1,5 +1,5 @@
 import express from 'express';
-import { getFactorial, getFib, getFibO } from './lib/utils.js';
+import { getFactorial, getFib, getFibMatrixExp, getFibO } from './lib/utils.js';
 
 const PORT = 8080;
 const app = express();
@@ -44,6 +44,16 @@ app.get('/fib/:num', async(req, res) => {
     }
     else {
         res.json({result: getFib(num)});
+    }
+})
+
+app.get('/fib/o2/:num', async(req, res) => {
+    const num = Number(req.params.num);
+    if(!num) {
+        res.send("You sure you aren't alien?");
+    }
+    else {
+        res.json({result: getFibMatrixExp(num)});
     }
 })
 

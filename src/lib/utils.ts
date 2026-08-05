@@ -93,13 +93,15 @@ const multiply = (
   }
     
   const matrix: number[][] = Array.from({ length: n }, () => Array(m).fill(0));
+  
+  const bigMod = BigInt(MOD);
 
   for (let i = 0; i < n; i++) {
     const rowA = A[i];
     if (!rowA) continue; 
 
     for (let j = 0; j < m; j++) {
-      let sum = 0;
+      let sum = 0n;
 
       for (let k = 0; k < l; k++) {
         const rowB = B[k];
@@ -109,13 +111,13 @@ const multiply = (
         const valB = rowB[j];
 
         if (typeof valA === 'number' && typeof valB === 'number') {
-          sum = (sum + (valA * valB)%MOD) % MOD;
+          sum = (sum + (BigInt(valA) * BigInt(valB))%bigMod) % bigMod;
         }
       }
       
       const targetRow = matrix[i];
       if (targetRow) {
-        targetRow[j] = sum;
+        targetRow[j] = Number(sum); 
       }
     }
   }
